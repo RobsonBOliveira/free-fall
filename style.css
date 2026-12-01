@@ -1,157 +1,180 @@
-/* Estilos gerais */
+/* Reset e base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f0f2f5;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2f7 0%, #dde6f0 100%);
     margin: 0;
+    padding: 20px;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     min-height: 100vh;
-    color: #333;
+    color: #1e293b;
 }
 
-/* Container principal */
+/* Container principal em Grid: controles à esquerda, simulação à direita */
 .container {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
     gap: 24px;
+    align-items: start;
+    width: 100%;
+    max-width: 1340px;
     padding: 24px;
     background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
-    max-width: 1200px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
-/* Painel de controles */
+/* ==================== PAINEL DE CONTROLES ==================== */
 #controls {
-    width: 300px;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 20px;
-    background-color: #f9fafb;
-    border-radius: 10px;
-    border: 1px solid #e5e7eb;
+    gap: 14px;
+    padding: 18px;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
 }
 
 #controls h1 {
-    margin-top: 0;
+    margin: 0 0 2px;
     text-align: center;
-    color: #111827;
-    font-size: 1.5em;
+    color: #0f172a;
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
 }
 
+#singleControls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Alternador de modo (Simulação Única / Comparar) */
+.mode-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+}
+
+.mode-btn {
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #475569;
+    box-shadow: none;
+}
+
+.mode-btn:hover {
+    color: #0f172a;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.mode-btn.active {
+    background-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+}
+
+/* Sub-painel de comparação */
+.sub-panel {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.compare-note {
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+    color: #1e40af;
+    line-height: 1.4;
+}
+
+/* Inputs e labels */
 .input-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
 }
 
 .input-group label {
-    font-weight: 500;
-    color: #374151;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .input-group input[type="number"],
-.input-group input[type="range"] {
+.input-group select {
     width: 100%;
-    box-sizing: border-box; /* Garante que padding não afete a largura */
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.input-group input[type="number"] {
-     padding: 10px;
-     border-radius: 6px;
-     border: 1px solid #d1d5db;
-     font-size: 1em;
+.input-group input[type="number"]:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.input-group input[type="range"] {
+    width: 100%;
+    accent-color: #2563eb;
+    cursor: pointer;
+    margin: 2px 0;
 }
 
 .value-display {
-    font-weight: bold;
-    color: #007bff;
+    font-weight: 700;
+    color: #2563eb;
+    background-color: #eff6ff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.82rem;
 }
 
-/* Botões */
-button {
-    padding: 12px 18px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 500;
-    color: white;
-    transition: background-color 0.3s ease, transform 0.1s ease;
-}
-button:active {
-    transform: scale(0.98);
+.param-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 
-#startButton {
-    background-color: #28a745; /* Verde */
-}
-
-#startButton:hover {
-    background-color: #218838;
-}
-
-#startButton:disabled {
-    background-color: #cccccc;
-    cursor: not-allowed;
-}
-
-#pauseButton {
-    background-color: #ffc107; /* Amarelo */
-    color: #212529;
-}
-
-#pauseButton:hover {
-    background-color: #e0a800;
-}
-
-#pauseButton:disabled {
-    background-color: #e9ecef;
-    color: #6c757d;
-    cursor: not-allowed;
-}
-
-#resetButton {
-    background-color: #007bff; /* Azul */
-}
-
-#resetButton:hover {
-    background-color: #0069d9;
-}
-
-/* Estilos para o botão da régua */
-#rulerButton {
-    background-color: #6f42c1; /* Roxo */
-    margin-top: 10px;
-}
-
-#rulerButton:hover {
-    background-color: #5a32a3;
-}
-
-/* Quando o botão estiver no estado ativo (pressionado) */
-#rulerButton.active {
-    background-color: #dc3545; /* Muda para vermelho para indicar a ação de desativar */
-}
-
-/* Muda o cursor do canvas para uma cruz de medição quando ativo */
-#simulationCanvas.measuring {
-    cursor: crosshair;
-}
-
-/* ... estilos do input-group ... */
-
+/* Checkboxes */
 .checkbox-group {
     flex-direction: row;
     align-items: center;
-    cursor: pointer;
+    gap: 8px;
 }
 
 .checkbox-group input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
+    accent-color: #2563eb;
     cursor: pointer;
     margin: 0;
 }
@@ -159,133 +182,309 @@ button:active {
 .checkbox-group label {
     cursor: pointer;
     user-select: none;
+    justify-content: flex-start;
+    gap: 6px;
 }
 
-/* Painel de informações */
-#info-panel {
-    margin-top: 10px;
-    padding: 15px;
-    background-color: #e9ecef;
+.air-toggle {
+    background-color: #ffffff;
+    padding: 10px 12px;
     border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    transition: border-color 0.2s ease;
 }
-#info-panel h2 {
-    margin-top: 0;
-    margin-bottom: 12px;
-    text-align: center;
-    font-size: 1.2em;
+
+.air-toggle:hover {
+    border-color: #94a3b8;
 }
-#info-panel p {
-    margin: 6px 0;
-    font-size: 0.95em;
+
+.checkbox-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background-color: #ffffff;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
 }
-#info-panel .label {
+
+.checkbox-grid label {
+    font-size: 0.82rem;
     font-weight: 500;
-    color: #495057;
+    color: #475569;
 }
 
-/* Área da simulação */
-#simulation-area {
-    flex-grow: 1;
-}
-
-#simulationCanvas {
-    border: 2px solid #d1d5db;
-    background-color: #f8f9fa;
+/* Botões */
+button {
+    padding: 10px 14px;
     border-radius: 8px;
-    display: block;
-}
-
-/* --- Estilos da Instrução da Régua --- */
-#rulerInstruction {
-    text-align: center;
-    color: #6f42c1; /* Cor a combinar com o botão da régua */
-    background-color: #f3e8ff; /* Fundo roxo muito claro */
-    padding: 10px;
-    border-radius: 6px;
-    margin-top: 15px;
-    font-size: 0.95em;
-    border: 1px solid #d8b4fe;
-    
-    /* Transição suave para aparecer/desaparecer */
-    opacity: 1;
-    transition: opacity 0.3s ease;
-}
-
-/* Classe que esconde o elemento */
-#rulerInstruction.hidden {
-    display: none;
-    opacity: 0;
-}
-
-/* --- Botão de Ajuda (?) --- */
-.help-btn {
-    background-color: #17a2b8;
-    color: white;
     border: none;
-    border-radius: 50%;
-    width: 22px;
-    height: 22px;
-    font-size: 14px;
-    font-weight: bold;
     cursor: pointer;
-    margin-left: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+#startButton {
+    background-color: #16a34a;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+}
+#startButton:hover:not(:disabled) { background-color: #15803d; }
+#startButton:disabled {
+    background-color: #cbd5e1;
+    color: #64748b;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#pauseButton {
+    background-color: #f59e0b;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+}
+#pauseButton:hover:not(:disabled) { background-color: #d97706; }
+#pauseButton:disabled {
+    background-color: #e2e8f0;
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#resetButton {
+    background-color: #2563eb;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+#resetButton:hover:not(:disabled) { background-color: #1d4ed8; }
+
+#rulerButton {
+    background-color: #7c3aed;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.22);
+    width: 100%;
+}
+#rulerButton:hover { background-color: #6d28d9; }
+#rulerButton.active {
+    background-color: #dc2626;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+}
+
+/* Botão de ajuda (?) */
+.help-btn {
+    background-color: #0ea5e9;
+    color: #ffffff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 0.85rem;
+    font-weight: 700;
     padding: 0;
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s;
+}
+.help-btn:hover { background-color: #0284c7; }
+
+/* ==================== DADOS EM TEMPO REAL (CARDS) ==================== */
+#info-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
 }
 
-.help-btn:hover {
-    background-color: #138496;
+#info-panel h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #0f172a;
+    font-weight: 700;
 }
 
-/* --- Modal / Popup --- */
+#info-panel p {
+    margin: 0;
+    padding: 7px 9px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#info-panel .label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+#terminalVelocityRow {
+    grid-column: 1 / -1;
+}
+
+.terminal-badge {
+    grid-column: 1 / -1;
+    padding: 7px 10px;
+    background-color: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    color: #92400e;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Resumo final */
+#summary-panel {
+    padding: 12px 14px;
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+#summary-panel h2 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    text-align: center;
+    color: #065f46;
+}
+
+#summary-panel p {
+    margin: 4px 0;
+    color: #065f46;
+    line-height: 1.35;
+}
+
+/* ==================== ÁREA DE SIMULAÇÃO E GRÁFICOS ==================== */
+#simulation-area {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#simulationCanvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+#simulationCanvas.measuring {
+    cursor: crosshair;
+}
+
+#rulerInstruction {
+    margin: 0;
+    text-align: center;
+    color: #6d28d9;
+    background-color: #f5f3ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border: 1px solid #ddd6fe;
+}
+
+/* Grade dos 3 gráficos */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.chart-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    padding: 8px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.chart-card canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Rodapé */
+.site-footer {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+/* ==================== MODAL ==================== */
 .modal {
     position: fixed;
     z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6); /* Fundo escuro semitransparente */
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 1;
-    transition: opacity 0.3s ease;
-}
-
-.modal.hidden {
-    opacity: 0;
-    pointer-events: none; /* Impede cliques quando estiver invisível */
 }
 
 .modal-content {
-    background-color: #fff;
+    background-color: #ffffff;
     padding: 24px;
-    border-radius: 10px;
+    border-radius: 14px;
     width: 90%;
     max-width: 480px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
     position: relative;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #0f172a;
+    font-size: 1.2rem;
 }
 
 .close-btn {
     position: absolute;
-    top: 10px;
-    right: 15px;
+    top: 12px;
+    right: 16px;
     font-size: 26px;
     font-weight: bold;
-    color: #888;
+    color: #94a3b8;
     cursor: pointer;
+    line-height: 1;
 }
+.close-btn:hover { color: #0f172a; }
 
-.close-btn:hover {
-    color: #333;
-}
-
-/* --- Legenda dos Desenhos dos Vetores --- */
 .vector-legend {
     list-style: none;
     padding: 0;
@@ -295,206 +494,37 @@ button:active {
 .vector-legend li {
     display: flex;
     align-items: flex-start;
-    margin-bottom: 16px;
-    font-size: 0.95em;
-    line-height: 1.4;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: #334155;
 }
 
-.vector-legend strong {
-    color: #111827;
-}
+.vector-legend strong { color: #0f172a; }
 
-/* O "desenho" da linha do vetor */
 .vector-line {
-    width: 25px;
+    width: 26px;
     height: 0;
     border-top-width: 4px;
+    border-radius: 2px;
     margin-top: 8px;
-    margin-right: 15px;
+    margin-right: 14px;
     flex-shrink: 0;
 }
-
 .vector-line.solid { border-top-style: solid; }
 .vector-line.dashed { border-top-style: dashed; }
-
-/* O "desenho" do arco do ângulo θ */
-.vector-arc {
-    width: 20px;
-    height: 20px;
-    background-color: rgba(0, 123, 255, 0.15);
-    border: 2px solid #0056b3;
-    border-radius: 0 100% 0 0; /* Forma de fatia de pizza/arco */
-    margin-top: 2px;
-    margin-right: 20px;
-    flex-shrink: 0;
-}
-
-/* Grade para a seleção minuciosa dos vetores */
-.checkbox-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 4px;
-    background-color: #f3f4f6;
-    padding: 10px;
-    border-radius: 6px;
-    border: 1px solid #e5e7eb;
-}
-
-.checkbox-grid label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.85em;
-    font-weight: 500;
-    color: #4b5563;
-    cursor: pointer;
-    user-select: none;
-}
-
-.checkbox-grid input[type="checkbox"] {
-    width: 14px;
-    height: 14px;
-    margin: 0;
-    cursor: pointer;
-}
-
-.site-footer {
-    width: 100%; 
-    text-align: center;
-    margin-top: 15px;
-    padding-top: 15px;
-    border-top: 1px solid #e5e7eb; 
-    color: #6b7280;
-    font-size: 0.85em;
-    font-weight: 500;
-}
-/* Adicione ao final do style.css existente */
-
-#controls {
-    width: 330px;
-    gap: 14px;
-}
-
-.input-group select {
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: 1px solid #d1d5db;
-    font-size: 0.95em;
-    background-color: #fff;
-}
-
-.param-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.param-grid input[type="number"] {
-    padding: 6px 8px;
-    font-size: 0.9em;
-}
-
-.mode-toggle {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-}
-
-.mode-btn {
-    padding: 8px 10px;
-    font-size: 0.9em;
-    background-color: #e5e7eb;
-    color: #374151;
-}
-
-.mode-btn.active {
-    background-color: #007bff;
-    color: #ffffff;
-}
-
-.sub-panel {
-    background-color: #eef6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 8px;
-    padding: 10px;
-}
-
-.compare-note {
-    margin: 8px 0 0;
-    font-size: 0.85em;
-    color: #1e40af;
-    line-height: 1.35;
-}
-
-.air-toggle {
-    background-color: #f3f4f6;
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: 1px solid #e5e7eb;
-    margin: 10px 0;
-}
-
-.action-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-}
-
-.action-buttons button {
-    padding: 10px 8px;
-    font-size: 0.92em;
-}
 
 .hidden {
     display: none !important;
 }
 
-.terminal-badge {
-    margin-top: 8px;
-    padding: 6px 8px;
-    background-color: #fff3cd;
-    border: 1px solid #ffe69c;
-    border-radius: 6px;
-    color: #664d03;
-    font-size: 0.85em;
-    font-weight: 600;
-    text-align: center;
-}
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 960px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
 
-#summary-panel {
-    padding: 12px 15px;
-    background-color: #d1e7dd;
-    border: 1px solid #badbcc;
-    border-radius: 8px;
-    font-size: 0.9em;
-}
-
-#summary-panel h2 {
-    margin: 0 0 8px;
-    font-size: 1.1em;
-    text-align: center;
-    color: #0f5132;
-}
-
-#summary-panel p {
-    margin: 4px 0;
-    color: #0f5132;
-}
-
-.charts-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 14px;
-}
-
-.chart-card {
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    background-color: #ffffff;
-    padding: 4px;
-    display: flex;
-    justify-content: center;
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
 }
