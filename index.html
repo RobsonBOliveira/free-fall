@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação: Queda Livre</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Coluna de Controles -->
+        <div id="controls">
+            <h1>Simulador de Queda Livre</h1>
+
+            <!-- Modo de Simulação -->
+            <div class="mode-toggle">
+                <button id="singleModeBtn" class="mode-btn active" type="button">Simulação Única</button>
+                <button id="compareModeBtn" class="mode-btn" type="button">Comparar</button>
+            </div>
+
+            <!-- Painel de Experimentos (visível apenas no Modo Comparação) -->
+            <div id="compareControls" class="sub-panel hidden">
+                <div class="input-group">
+                    <label for="experimentSelect">Experimento Comparativo:</label>
+                    <select id="experimentSelect">
+                        <option value="vacuum_vs_air">Vácuo × Resistência do ar</option>
+                        <option value="diff_mass_vacuum">Massas diferentes no vácuo (1 kg × 10 kg)</option>
+                        <option value="paper_vs_metal">Folha de papel × Esfera metálica (com ar)</option>
+                        <option value="earth_vs_moon">Queda na Terra × Queda na Lua</option>
+                        <option value="diff_heights">Alturas diferentes (20 m × 50 m)</option>
+                    </select>
+                </div>
+                <p class="compare-note" id="compareNote">
+                    Compare lado a lado o comportamento físico de dois cenários simultâneos.
+                </p>
+            </div>
+
+            <!-- Controles da Simulação Única -->
+            <div id="singleControls">
+                <!-- Gravidade -->
+                <div class="input-group">
+                    <label for="gravityPreset">Gravidade (g):</label>
+                    <select id="gravityPreset">
+                        <option value="earth">Terra (9,81 m/s²)</option>
+                        <option value="moon">Lua (1,62 m/s²)</option>
+                        <option value="mars">Marte (3,71 m/s²)</option>
+                        <option value="custom">Personalizado</option>
+                    </select>
+                    <input type="number" id="customGravityInput" min="0.1" max="50" step="0.01" value="9.81" class="hidden" title="Gravidade personalizada em m/s²">
+                </div>
+
+                <!-- Resistência do Ar -->
+                <div class="input-group checkbox-group air-toggle">
+                    <input type="checkbox" id="airResistanceToggle">
+                    <label for="airResistanceToggle">Ativar Resistência do Ar</label>
+                </div>
+
+                <!-- Objeto Predefinido -->
+                <div class="input-group">
+                    <label for="objectPreset">Objeto:</label>
+                    <select id="objectPreset">
+                        <option value="ball">Bola de Futebol</option>
+                        <option value="stone">Pedra</option>
+                        <option value="paper">Folha de Papel</option>
+                        <option value="metal">Esfera Metálica</option>
+                        <option value="parachute">Paraquedas</option>
+                    </select>
+                </div>
+
+                <!-- Parâmetros do Objeto -->
+                <div class="param-grid">
+                    <div class="input-group">
+                        <label for="massInput">Massa (kg)</label>
+                        <input type="number" id="massInput" min="0.001" max="500" step="0.01" value="0.43">
+                    </div>
+                    <div class="input-group">
+                        <label for="areaInput">Área A (m²)</label>
+                        <input type="number" id="areaInput" min="0.001" max="100" step="0.001" value="0.038">
+                    </div>
+                    <div class="input-group">
+                        <label for="cdInput">Arrasto Cd</label>
+                        <input type="number" id="cdInput" min="0.01" max="3" step="0.01" value="0.47">
+                    </div>
+                    <div class="input-group">
+                        <label for="rhoInput">Ar ρ (kg/m³)</label>
+                        <input type="number" id="rhoInput" min="0" max="5" step="0.01" value="1.225">
+                    </div>
+                </div>
+
+                <!-- Condições Iniciais -->
+                <div class="input-group">
+                    <label for="heightSlider">Altura Inicial (H): <span id="heightValueDisplay" class="value-display">30.0</span> m</label>
+                    <input type="range" id="heightSlider" min="5" max="100" value="30" step="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="v0Slider">Velocidade Inicial (v₀): <span id="v0ValueDisplay" class="value-display">0.0</span> m/s</label>
+                    <input type="range" id="v0Slider" min="-20" max="30" value="0" step="1">
+                </div>
+            </div>
+
+            <!-- Vetores -->
+            <div class="input-group checkbox-group">
+                <div class="checkbox-grid">
+                    <label><input type="checkbox" id="chkPeso" checked> Peso (P)</label>
+                    <label><input type="checkbox" id="chkArrasto" checked> Arrasto (Far)</label>
+                    <label><input type="checkbox" id="chkVelocidade" checked> Velocidade (v)</label>
+                    <label><input type="checkbox" id="chkAceleracao"> Aceleração (a)</label>
+                </div>
+                <button id="helpVectorButton" class="help-btn" title="Entender os vetores">?</button>
+            </div>
+
+            <!-- Botões de Execução -->
+            <div class="action-buttons">
+                <button id="startButton">Iniciar</button>
+                <button id="pauseButton" disabled>Pausar</button>
+                <button id="resetButton">Reiniciar</button>
+            </div>
+            <button id="rulerButton">Ativar Régua Livre</button>
+
+            <!-- Painel de Dados em Tempo Real -->
+            <div id="info-panel">
+                <h2>Dados em Tempo Real</h2>
+                <p><span class="label">Tempo (t):</span> <span id="timeDisplay">0.00</span> s</p>
+                <p><span class="label">Altura atual (y):</span> <span id="heightDisplay">30.00</span> m</p>
+                <p><span class="label">Deslocamento (Δy):</span> <span id="displacementDisplay">0.00</span> m</p>
+                <p><span class="label">Velocidade (v):</span> <span id="velocityDisplay">0.00</span> m/s</p>
+                <p><span class="label">Aceleração (a):</span> <span id="accelerationDisplay">-9.81</span> m/s²</p>
+                <p><span class="label">Força Peso (P):</span> <span id="gravityForceDisplay">4.22</span> N</p>
+                <p><span class="label">Força de Arrasto (Far):</span> <span id="dragForceDisplay">0.00</span> N</p>
+                <p id="terminalVelocityRow" class="hidden">
+                    <span class="label">Vel. Terminal (vt):</span> <span id="terminalVelocityDisplay">--</span> m/s
+                </p>
+                <div id="terminalBadge" class="terminal-badge hidden">
+                    ⚡ Velocidade terminal atingida (Far ≈ P)
+                </div>
+            </div>
+
+            <!-- Resumo Final -->
+            <div id="summary-panel" class="hidden">
+                <h2>Resumo da Queda</h2>
+                <div id="summaryContent"></div>
+            </div>
+        </div>
+
+        <!-- Coluna da Simulação e Gráficos -->
+        <div id="simulation-area">
+            <canvas id="simulationCanvas" width="800" height="560">
+                Seu navegador não suporta o elemento Canvas.
+            </canvas>
+            <p id="rulerInstruction" class="hidden">
+                📏 <strong>Modo Régua Ativo:</strong> Clique e arraste no cenário acima para medir distâncias.
+            </p>
+
+            <!-- Área de Gráficos Dinâmicos -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <canvas id="chartHeight" width="255" height="175"></canvas>
+                </div>
+                <div class="chart-card">
+                    <canvas id="chartVelocity" width="255" height="175"></canvas>
+                </div>
+                <div class="chart-card">
+                    <canvas id="chartAccel" width="255" height="175"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-footer">
+            &copy; 2026 MATIEF - UFERSA. Todos os direitos reservados.
+        </div>
+    </div>
+
+    <!-- Modal de Ajuda dos Vetores -->
+    <div id="vectorHelpModal" class="modal hidden">
+        <div class="modal-content">
+            <span id="closeModalBtn" class="close-btn">&times;</span>
+            <h2>Legenda dos Vetores e Conceitos</h2>
+            <ul class="vector-legend">
+                <li>
+                    <span class="vector-line solid" style="border-color: purple;"></span>
+                    <div><strong>Peso (P = m·g):</strong> Força gravitacional exercida verticalmente para baixo.</div>
+                </li>
+                <li>
+                    <span class="vector-line solid" style="border-color: #2196F3;"></span>
+                    <div><strong>Força de Arrasto (Far = ½·ρ·Cd·A·v²):</strong> Resistência do ar que atua sempre no sentido oposto à velocidade.</div>
+                </li>
+                <li>
+                    <span class="vector-line solid" style="border-color: red;"></span>
+                    <div><strong>Velocidade (v):</strong> Indica a rapidez e o sentido do movimento vertical.</div>
+                </li>
+                <li>
+                    <span class="vector-line solid" style="border-color: #ff9800;"></span>
+                    <div><strong>Aceleração (a):</strong> Taxa de variação da velocidade. Na queda livre ideal é constante (-g); com ar, aproxima-se de zero na velocidade terminal.</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="physics.js"></script>
+    <script src="charts.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
