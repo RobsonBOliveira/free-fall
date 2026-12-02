@@ -99,7 +99,7 @@ function buildBodies() {
         const rho = Math.max(0, parseFloat(rhoInput.value) || 0);
         const air = airResistanceToggle.checked;
         const H = parseFloat(heightSlider.value);
-        const v0 = parseFloat(v0Slider.value);
+        const v0 = -parseFloat(v0Slider.value);
 
         const mainBody = new FreeFallBody({
             label: air ? 'Com Ar' : 'Ideal',
@@ -476,8 +476,8 @@ function updateUI() {
     timeDisplay.textContent = b.t.toFixed(2);
     heightDisplay.textContent = b.y.toFixed(2);
     displacementDisplay.textContent = (b.y - b.config.H).toFixed(2);
-    velocityDisplay.textContent = b.v.toFixed(2);
-    accelerationDisplay.textContent = b.a.toFixed(2);
+    velocityDisplay.textContent = ((-b.v) + 0).toFixed(2);
+    accelerationDisplay.textContent = ((-b.a) + 0).toFixed(2);
     gravityForceDisplay.textContent = b.getGravityForce().toFixed(2);
     dragForceDisplay.textContent = Math.abs(b.getDragForceSigned()).toFixed(2);
 
@@ -496,14 +496,14 @@ function updateUI() {
         label: obj.config.label,
         color: obj.config.color,
         dashed: false,
-        history: obj.history
+        history: obj.history.map(pt => ({ ...pt, v: (-pt.v) + 0, a: (-pt.a) + 0 }))
     }));
     if (idealGhostBody) {
         series.push({
             label: idealGhostBody.config.label,
             color: '#1e88e5',
             dashed: true,
-            history: idealGhostBody.history
+            history: idealGhostBody.history.map(pt => ({ ...pt, v: (-pt.v) + 0, a: (-pt.a) + 0 }))
         });
     }
     charts.render(series);
@@ -515,9 +515,9 @@ function renderSummary() {
         const s = b.getSummary();
         return `
             <p><strong>${b.config.label}</strong></p>
-            <p>• Tempo total: ${s.totalTime.toFixed(2)} s | Vel. final: ${s.finalVelocity.toFixed(2)} m/s</p>
+            <p>• Tempo total: ${s.totalTime.toFixed(2)} s | Vel. final: ${Math.abs(s.finalVelocity).toFixed(2)} m/s</p>
             <p>• Altura inicial: ${s.initialHeight.toFixed(1)} m | Distância: ${s.distanceTraveled.toFixed(2)} m</p>
-            <p>• Aceleração média: ${s.avgAcceleration.toFixed(2)} m/s²</p>
+            <p>• Aceleração média: ${((-s.avgAcceleration) + 0).toFixed(2)} m/s²</p>
         `;
     }).join('<hr style="border:none;border-top:1px solid #a3cfbb;margin:6px 0;">');
 }
