@@ -46,8 +46,6 @@ const dragForceDisplay = document.getElementById('dragForceDisplay');
 const terminalVelocityRow = document.getElementById('terminalVelocityRow');
 const terminalVelocityDisplay = document.getElementById('terminalVelocityDisplay');
 const terminalBadge = document.getElementById('terminalBadge');
-const summaryPanel = document.getElementById('summary-panel');
-const summaryContent = document.getElementById('summaryContent');
 
 // Estado da simulação
 const charts = new SimulationCharts('chartHeight', 'chartVelocity', 'chartAccel');
@@ -509,18 +507,6 @@ function updateUI() {
     charts.render(series);
 }
 
-function renderSummary() {
-    summaryPanel.classList.remove('hidden');
-    summaryContent.innerHTML = bodies.map(b => {
-        const s = b.getSummary();
-        return `
-            <p><strong>${b.config.label}</strong></p>
-            <p>• Tempo total: ${s.totalTime.toFixed(2)} s | Vel. final: ${Math.abs(s.finalVelocity).toFixed(2)} m/s</p>
-            <p>• Altura inicial: ${s.initialHeight.toFixed(1)} m | Distância: ${s.distanceTraveled.toFixed(2)} m</p>
-            <p>• Aceleração média: ${((-s.avgAcceleration) + 0).toFixed(2)} m/s²</p>
-        `;
-    }).join('<hr style="border:none;border-top:1px solid #a3cfbb;margin:6px 0;">');
-}
 
 /* ==================== LOOP DE SIMULAÇÃO ==================== */
 
@@ -531,7 +517,6 @@ function resetSimulation() {
     }
     gameState = 'ready';
     lastTime = 0;
-    summaryPanel.classList.add('hidden');
     buildBodies();
 
     startButton.disabled = false;
@@ -586,7 +571,6 @@ function animationLoop(timestamp) {
         gameState = 'finished';
         startButton.disabled = false;
         pauseButton.disabled = true;
-        renderSummary();
     } else if (gameState === 'running') {
         animationFrameId = requestAnimationFrame(animationLoop);
     }

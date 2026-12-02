@@ -48,7 +48,8 @@
                         <option value="mars">Marte (3,71 m/s²)</option>
                         <option value="custom">Personalizado</option>
                     </select>
-                    <input type="number" id="customGravityInput" min="0.1" max="50" step="0.01" value="9.81" class="hidden" title="Gravidade personalizada em m/s²">
+                    <input type="number" id="customGravityInput" min="0.1" max="50" step="0.01" value="9.81"
+                        class="hidden" title="Gravidade personalizada em m/s²">
                 </div>
 
                 <!-- Resistência do Ar -->
@@ -91,12 +92,14 @@
 
                 <!-- Condições Iniciais -->
                 <div class="input-group">
-                    <label for="heightSlider">Altura Inicial (H): <span id="heightValueDisplay" class="value-display">30.0</span> m</label>
+                    <label for="heightSlider">Altura Inicial (H): <span id="heightValueDisplay"
+                            class="value-display">30.0</span> m</label>
                     <input type="range" id="heightSlider" min="5" max="100" value="30" step="1">
                 </div>
 
                 <div class="input-group">
-                    <label for="v0Slider">Velocidade Inicial (v₀): <span id="v0ValueDisplay" class="value-display">0.0</span> m/s</label>
+                    <label for="v0Slider">Velocidade Inicial (v₀): <span id="v0ValueDisplay"
+                            class="value-display">0.0</span> m/s</label>
                     <input type="range" id="v0Slider" min="-20" max="30" value="0" step="1">
                 </div>
             </div>
@@ -119,40 +122,45 @@
                 <button id="resetButton">Reiniciar</button>
             </div>
             <button id="rulerButton">Ativar Régua Livre</button>
-
-            <!-- Painel de Dados em Tempo Real -->
-            <div id="info-panel">
-                <h2>Dados em Tempo Real</h2>
-                <p><span class="label">Tempo (t):</span> <span id="timeDisplay">0.00</span> s</p>
-                <p><span class="label">Altura atual (y):</span> <span id="heightDisplay">30.00</span> m</p>
-                <p><span class="label">Deslocamento (Δy):</span> <span id="displacementDisplay">0.00</span> m</p>
-                <p><span class="label">Velocidade (v):</span> <span id="velocityDisplay">0.00</span> m/s</p>
-                <p><span class="label">Aceleração (a):</span> <span id="accelerationDisplay">-9.81</span> m/s²</p>
-                <p><span class="label">Força Peso (P):</span> <span id="gravityForceDisplay">4.22</span> N</p>
-                <p><span class="label">Força de Arrasto (Far):</span> <span id="dragForceDisplay">0.00</span> N</p>
-                <p id="terminalVelocityRow" class="hidden">
-                    <span class="label">Vel. Terminal (vt):</span> <span id="terminalVelocityDisplay">--</span> m/s
-                </p>
-                <div id="terminalBadge" class="terminal-badge hidden">
-                    ⚡ Velocidade terminal atingida (Far ≈ P)
-                </div>
-            </div>
-
-            <!-- Resumo Final -->
-            <div id="summary-panel" class="hidden">
-                <h2>Resumo da Queda</h2>
-                <div id="summaryContent"></div>
-            </div>
         </div>
 
         <!-- Coluna da Simulação e Gráficos -->
         <div id="simulation-area">
-            <canvas id="simulationCanvas" width="800" height="560">
-                Seu navegador não suporta o elemento Canvas.
-            </canvas>
-            <p id="rulerInstruction" class="hidden">
-                📏 <strong>Modo Régua Ativo:</strong> Clique e arraste no cenário acima para medir distâncias.
-            </p>
+            <div class="canvas-data-row">
+                <div class="canvas-wrapper">
+                    <canvas id="simulationCanvas" width="800" height="560">
+                        Seu navegador não suporta o elemento Canvas.
+                    </canvas>
+                    <p id="rulerInstruction" class="hidden">
+                        📏 <strong>Modo Régua Ativo:</strong> Clique e arraste no cenário acima para medir
+                        distâncias.
+                    </p>
+                </div>
+                <!-- Coluna lateral direita: Dados em Tempo Real -->
+                <div class="realtime-sidebar">
+                    <div id="info-panel">
+                        <h2>Dados em Tempo Real</h2>
+                        <p><span class="label">Tempo (t):</span> <span id="timeDisplay">0.00</span> s</p>
+                        <p><span class="label">Altura atual (y):</span> <span id="heightDisplay">30.00</span> m</p>
+                        <p><span class="label">Deslocamento (Δy):</span> <span id="displacementDisplay">0.00</span>
+                            m</p>
+                        <p><span class="label">Velocidade (v):</span> <span id="velocityDisplay">0.00</span> m/s</p>
+                        <p><span class="label">Aceleração (a):</span> <span id="accelerationDisplay">-9.81</span>
+                            m/s²</p>
+                        <p><span class="label">Força Peso (P):</span> <span id="gravityForceDisplay">4.22</span> N
+                        </p>
+                        <p><span class="label">Força de Arrasto (Far):</span> <span id="dragForceDisplay">0.00</span> N
+                        </p>
+                        <p id="terminalVelocityRow" class="hidden">
+                            <span class="label">Vel. Terminal (vt):</span> <span id="terminalVelocityDisplay">--</span>
+                            m/s
+                        </p>
+                        <div id="terminalBadge" class="terminal-badge hidden">
+                            ⚡ Velocidade terminal atingida (Far ≈ P)
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Área de Gráficos Dinâmicos -->
             <div class="charts-grid">
@@ -181,11 +189,13 @@
             <ul class="vector-legend">
                 <li>
                     <span class="vector-line solid" style="border-color: purple;"></span>
-                    <div><strong>Peso (P = m·g):</strong> Força gravitacional exercida verticalmente para baixo.</div>
+                    <div><strong>Peso (P = m·g):</strong> Força gravitacional exercida verticalmente para baixo.
+                    </div>
                 </li>
                 <li>
                     <span class="vector-line solid" style="border-color: #2196F3;"></span>
-                    <div><strong>Força de Arrasto (Far = ½·ρ·Cd·A·v²):</strong> Resistência do ar que atua sempre no sentido oposto à velocidade.</div>
+                    <div><strong>Força de Arrasto (Far = ½·ρ·Cd·A·v²):</strong> Resistência do ar que atua sempre no
+                        sentido oposto à velocidade.</div>
                 </li>
                 <li>
                     <span class="vector-line solid" style="border-color: red;"></span>
@@ -193,7 +203,8 @@
                 </li>
                 <li>
                     <span class="vector-line solid" style="border-color: #ff9800;"></span>
-                    <div><strong>Aceleração (a):</strong> Taxa de variação da velocidade. Na queda livre ideal é constante (-g); com ar, aproxima-se de zero na velocidade terminal.</div>
+                    <div><strong>Aceleração (a):</strong> Taxa de variação da velocidade. Na queda livre ideal é
+                        constante (-g); com ar, aproxima-se de zero na velocidade terminal.</div>
                 </li>
             </ul>
         </div>

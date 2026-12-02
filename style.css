@@ -20,11 +20,11 @@ body {
 /* Container principal em Grid: controles à esquerda, simulação à direita */
 .container {
     display: grid;
-    grid-template-columns: 350px minmax(0, 1fr);
+    grid-template-columns: 340px minmax(0, 1fr);
     gap: 24px;
     align-items: start;
     width: 100%;
-    max-width: 1340px;
+    max-width: 1480px; /* era 1340px */
     padding: 24px;
     background-color: #ffffff;
     border-radius: 16px;
@@ -301,9 +301,30 @@ button:active:not(:disabled) {
 .help-btn:hover { background-color: #0284c7; }
 
 /* ==================== DADOS EM TEMPO REAL (CARDS) ==================== */
+.canvas-data-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 16px;
+    align-items: start;
+}
+
+.canvas-wrapper {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.realtime-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Deixa os cards empilhados na coluna lateral */
 #info-panel {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
     padding: 12px;
     background-color: #f1f5f9;
@@ -519,6 +540,16 @@ button:active:not(:disabled) {
 }
 
 /* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 1120px) {
+    .canvas-data-row {
+        grid-template-columns: 1fr;
+    }
+
+    #info-panel {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+}
+
 @media (max-width: 960px) {
     .container {
         grid-template-columns: 1fr;
